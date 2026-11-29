@@ -1,10 +1,12 @@
 # Introduction
+
 This repository contains code to analyse the ACR MRI phantoms using the [PumpIA](https://github.com/Principle-Five/pumpia) framework.
 It uses the subtraction SNR method and therefore expects a repeat image, however all modules except the SNR module will run with a single image.
 
 It is in the process of being validated and is provided as is, see the license for more information.
 
 The collection contains the following tests:
+
 - SNR
 - Uniformity
 - Slice Width
@@ -14,6 +16,7 @@ The collection contains the following tests:
 - Resolution (Contrast of 1mm insert)
 
 # Usage
+
 **Important:**
 Users should make themselves familiar with the [PumpIA user interface](https://principle-five.github.io/pumpia/usage/user_interface.html).
 
@@ -38,9 +41,9 @@ And run using the commands `pumpia-acr-mri-l-old` for the old large phantom (pre
 3. Drag and drop the series containing repeat images into the right viewer of the `Main` tab
 4. Generate the ROIs and run analysis. If the image has been analysed then the old ROIs may still be visible on the image, it is recommended to regenerate them as in some tests other information is loaded in this process.
 5. Correct the context if required (see below)
-    - Re-run generating ROIs
+   - Re-run generating ROIs
 6. Move any ROIs as required, this should be done through their relevant modules.
-    - Re-run analysis
+   - Re-run analysis
 7. Copy the results in the relevant format. Horizontal is tab separated, vertical is new line separated.
 
 SNR results are seperate from the other tests in the main results tab, this is so a single series can be ran in the left viewer (context is calculated from the image in this viewer) and relevant results for single image tests found.
@@ -49,6 +52,7 @@ SNR results are seperate from the other tests in the main results tab, this is s
 
 The context used for this collection is based on the Auto Phantom Context Manager provided with PumpIA, however it is expanded to find the rotation of the phantom.
 It has 3 new options:
+
 - Inserts Slice
 - Resolution Insert Side
 - Circle Insert Side
@@ -63,16 +67,22 @@ If manual control is required then it is recommended to set the resolution inser
 To avoid the program resetting any selected values the option `Full Manual Control` must be selected. This does not reset when a new image is loaded.
 
 # Modules
+
 ## Subtraction SNR
 
 Calculates SNR based on the subtraction method.
 The ROI size is determined from the size input as a percentage of the phantom height and width.
 The ROI is always centred on the phantom.
 The following corrections can be applied:
+
 - Bandwidth
-- Pixel Size (includes slice width)
-- Number of Averages
 - Number of Phase Encode Steps
+- Pixel Size
+- Slice Thickness
+- Number of Averages
+
+These are shown in the `user corrected SNR` field, bandwidth and number of phase encode steps can be normalised to a specific referance value.
+The `corrected SNR` field has all of these on, and the bandwidth and number of phase encode steps are normalised to one.
 
 A button for showing the subtraction image is included.
 
@@ -84,11 +94,11 @@ The size of the ROI is determined in the same way as the SNR module.
 There is the option of applying a low pass kernel convolution to the image prior to calculation, this is defaulted to on.
 The kernel is defined by
 
-|    |    |    |
-|----|----|----|
-|1/16|2/16|1/16|
-|2/16|4/16|2/16|
-|1/16|2/16|1/16|
+|      |      |      |
+| ---- | ---- | ---- |
+| 1/16 | 2/16 | 1/16 |
+| 2/16 | 4/16 | 2/16 |
+| 1/16 | 2/16 | 1/16 |
 
 ## Ghosting
 
@@ -179,6 +189,7 @@ it is therefore possible to measure a higher resolution than the theoretical max
 # Calculating The Context
 
 The context for this phantom is calculated as follows (selecting `show boxes` in the context menu allows some of this working to be seen):
+
 1. A profile of the slice averages is found, the minimum value is the inserts slice for the old large phantom or the geometric accuracy slice for the new large and medium phantom.
 2. The boundary of the phantom is found
 3. Four boxes are offset horizontally and vertically from the centre and their average value used to find the location of the resolution inserts (opposite the maximum value)
