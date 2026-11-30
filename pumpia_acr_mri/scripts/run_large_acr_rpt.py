@@ -6,11 +6,18 @@
 
 # nuitka-project: --enable-plugin=tk-inter
 # nuitka-project: --mode=onefile
-# # nuitka-project: --onefile-windows-splash-screen-image=logo.png
+# nuitka-project: --onefile-windows-splash-screen-image=logo.png
 # nuitka-project: --windows-icon-from-ico=logo.png
 # nuitka-project: --include-data-files=logo.png=logo.png
 # nuitka-project: --windows-console-mode=disable
 # nuitka-project: --user-package-configuration-file=dicoms.nuitka-package.config.yml
+
+# nuitka-project-set: MY_VERSION = __import__("pumpia_acr_mri").__version__
+# nuitka-project: --file-version={MY_VERSION}
+# nuitka-project: --product-name=PumpIA Large ACR Analysis
+# nuitka-project: --file-description=PumpIA Large ACR Analysis v{MY_VERSION}
+# nuitka-project: --company-name=Principle Five
+# nuitka-project: --output-filename=PumpIA Large ACR Analysis v{MY_VERSION}
 
 import tkinter as tk
 import os

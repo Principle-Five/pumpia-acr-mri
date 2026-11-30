@@ -12,6 +12,13 @@
 # nuitka-project: --windows-console-mode=disable
 # nuitka-project: --user-package-configuration-file=dicoms.nuitka-package.config.yml
 
+# nuitka-project-set: MY_VERSION = __import__("pumpia_acr_mri").__version__
+# nuitka-project: --file-version={MY_VERSION}
+# nuitka-project: --product-name=PumpIA Old Large ACR Analysis
+# nuitka-project: --file-description=PumpIA Old Large ACR Analysis v{MY_VERSION}
+# nuitka-project: --company-name=Principle Five
+# nuitka-project: --output-filename=PumpIA Old Large ACR Analysis v{MY_VERSION}
+
 import tkinter as tk
 import os
 import tempfile
